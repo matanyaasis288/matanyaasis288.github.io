@@ -33,6 +33,12 @@ main{background:linear-gradient(#414c55 0,var(--green) calc(100*var(--u)),#303b2
 h1{position:relative;margin:0 auto;width:calc(74*var(--u))}
 h1 img{width:100%;height:auto;filter:drop-shadow(0 4px 8px #0009)}
 .fire{position:absolute;pointer-events:none;max-width:none}
+/* the battlefield carries on behind the words: street, drifting smoke, embers */
+.ground{position:absolute;left:0;right:0;top:calc(84*var(--u));height:calc(104*var(--u));background:linear-gradient(#1d241bb0,#1d241ba0 55%,#1d241bc0),url(img/ground.webp) 50% 0/cover;-webkit-mask:linear-gradient(transparent,#000 24%,#000 70%,transparent);mask:linear-gradient(transparent,#000 24%,#000 70%,transparent)}
+.air{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.smoke{position:absolute;left:0;bottom:0;width:calc(400*var(--u));height:calc(100*var(--u));background:url(img/smoke.webp) 0 0/50% 100%;opacity:.34}
+.smoke+.smoke{bottom:calc(30*var(--u));width:calc(640*var(--u));height:calc(130*var(--u));opacity:.24}
+.ember{position:absolute;bottom:-8px;width:3px;height:3px;border-radius:50%;background:#ffc46b;box-shadow:0 0 6px 2px #ff7a1a99;opacity:0}
 .pitch{position:relative;padding-top:calc(60*var(--u))}
 h2{margin:0;font-weight:800;font-size:calc(12.9*var(--u));line-height:1;letter-spacing:.028em}
 h2 span{position:relative;display:block;width:max-content;margin:auto;color:#a0702f;-webkit-text-stroke:.062em #a0702f;paint-order:stroke;stroke-linejoin:round;
@@ -79,7 +85,10 @@ footer a{display:inline-block;padding:11px 0;color:var(--cream)}
   .hero{padding:0;min-height:min(75vw,860px);display:grid;align-content:center;justify-items:start;text-align:center;overflow:hidden}
   .art{height:100%;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
   .art img{height:100%;object-fit:cover;object-position:100% 30%}
-  .art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#20281ef7 28%,#20281ed9 40%,transparent 54%)}
+  .art::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 46% at 26% 47%,#10130e73,transparent),linear-gradient(90deg,#10130e80,#10130e73 34%,#10130e38 47%,transparent 56%)}
+  .ground{display:none}
+  .smoke{width:240vw;height:60%;opacity:.42}.smoke+.smoke{bottom:25%;width:360vw;height:75%;opacity:.3}
+  .air{-webkit-mask:linear-gradient(90deg,#000 45%,#0005 60%);mask:linear-gradient(90deg,#000 45%,#0005 60%)}
   h1,.pitch{width:calc(84*var(--u));margin-left:max(4vw,calc((100% - 1240px)/2))}
   .pitch{padding-top:calc(5*var(--u))}
   h2{font-size:calc(12*var(--u))}
@@ -95,13 +104,21 @@ footer a{display:inline-block;padding:11px 0;color:var(--cream)}
   .point img{width:52px}
 }
 @media(min-width:1000px){.point br{display:none}}
-@media(prefers-reduced-motion:no-preference){.play{transition:filter .15s}.play:hover{filter:brightness(1.07)}}
+@media(prefers-reduced-motion:no-preference){
+  .play{transition:filter .15s}.play:hover{filter:brightness(1.07)}
+  .smoke{animation:drift 70s linear infinite;will-change:transform}.smoke+.smoke{animation-duration:120s;animation-direction:reverse}
+  .ember{animation:rise 9s linear infinite}
+}
+@keyframes drift{to{transform:translateX(-50%)}}
+@keyframes rise{0%{transform:none;opacity:0}8%{opacity:.95}55%{opacity:.7}100%{transform:translate(var(--x),var(--y));opacity:0}}
 </style>
 </head>
 <body>
 <main>
   <section class="hero">
     <div class="art"><picture><source media="(min-width:760px)" srcset="img/hero-wide.webp"><img src="img/hero.webp" width="1264" height="1728" alt="The four crew members in front of their tank at sunset"></picture></div>
+    <div class="ground"></div>
+    <div class="air" aria-hidden="true"><div class="smoke"></div><div class="smoke"></div></div>
     <h1><img src="img/logo.webp" width="1100" height="393" alt="Armored Crew: Tank Battle"></h1>
     <div class="pitch">
       <h2><span data-t="LOOP IT.">LOOP IT.</span> <span data-t="TAKE THE LAND.">TAKE THE LAND.</span></h2>
@@ -147,6 +164,14 @@ footer a{display:inline-block;padding:11px 0;color:var(--cream)}
   if (tag) for (const a of [play, document.getElementById("google")]) a.href += tag;
 
   if (APP_STORE_URL) { ios.href = APP_STORE_URL; document.getElementById("iosText").textContent = "Download on the App Store"; }
+
+  // embers rising through the smoke
+  const air = document.querySelector(".air"), reach = innerWidth < 760 ? innerWidth * .9 : 860;   // on phones they fade out below the faces
+  for (let i = 0; i < 16; i++) {
+    const e = document.createElement("i"), r = Math.random; e.className = "ember";
+    e.style.cssText = `left:${(i + r()) * 6.25}%;--x:${r() * 120 - 40}px;--y:${-(.25 + r() * .5) * reach}px;animation-duration:${7 + r() * 7}s;animation-delay:${-r() * 14}s;scale:${.6 + r() * .8}`;
+    air.append(e);
+  }
 
   const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   if (isApple) {
