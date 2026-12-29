@@ -150,7 +150,7 @@ void main() {
       const w = logo.offsetWidth, h = logo.offsetHeight, r = box.getBoundingClientRect(), page = document.documentElement.clientWidth;
       const l = Math.min(w * .22, r.left), rt = Math.min(w * .22, page - r.right), t = Math.min(h, r.top + scrollY), W = l + w + rt, H = t + h * 1.62;
       c.style.cssText = `left:${-l}px;top:${-t}px;width:${W}px;height:${H}px`;
-      const k = Math.min(devicePixelRatio || 1, scale);
+      const k = Math.min(devicePixelRatio || 1, scale, Math.sqrt(9e5 / (W * H)));
       c.width = Math.round(W * k); c.height = Math.round(H * k);
       gl.viewport(0, 0, c.width, c.height); gl.uniform2f(PX, W, H); gl.uniform4f(LOGO, l, t, w, h);
     };
