@@ -20,22 +20,22 @@
 @font-face{font-family:BarlowC;font-weight:800;src:url(barlow-semi-condensed-800.woff2) format("woff2");font-display:swap}
 :root{color-scheme:dark;--green:#2d3729;--deep:#22291f;--cream:#e6d3a2;--u:1vw}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--deep);color:var(--cream);font:600 16px/1.35 BarlowC,"Arial Narrow",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--deep);color:var(--cream);font:600 16px/1.35 BarlowC,"Arial Narrow",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 img{display:block}
 a{color:inherit}
 a:focus-visible{outline:3px solid #ffe08a;outline-offset:4px}
-main{background:linear-gradient(#414c55 0,var(--green) calc(100*var(--u)),#303b2b 60%,var(--deep))}
+main{flex:1;display:flex;flex-direction:column;background:linear-gradient(#414c55 0,var(--green) calc(80*var(--u)),#1f1c15 calc(170*var(--u)))}
 
 /* hero */
-.hero{position:relative;padding-top:calc(5*var(--u));text-align:center}
+.hero{position:relative;padding:calc(5*var(--u)) 0 calc(15*var(--u));text-align:center}
 .art{position:absolute;inset:0 0 auto;height:calc(108*var(--u));overflow:hidden;-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}
 .art img{width:100%;height:auto}
 h1{position:relative;margin:0 auto;width:calc(74*var(--u))}
 h1 img{width:100%;height:auto;filter:drop-shadow(0 4px 8px #0009)}
 .fire{position:absolute;pointer-events:none;max-width:none}
 /* the battlefield carries on behind the words: street, drifting smoke, embers */
-.ground{position:absolute;left:0;right:0;top:calc(84*var(--u));height:calc(104*var(--u));background:linear-gradient(#1d241bb0,#1d241ba0 55%,#1d241bc0),url(img/ground.webp) 50% 0/cover;-webkit-mask:linear-gradient(transparent,#000 24%,#000 70%,transparent);mask:linear-gradient(transparent,#000 24%,#000 70%,transparent)}
-.air{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ground{position:absolute;left:0;right:0;top:calc(84*var(--u));bottom:0;background:linear-gradient(#1d241bb0,#1d1c17a0 60%,#1f1c15d0),url(img/ground.webp) 50% 0/cover;-webkit-mask:linear-gradient(transparent,#000 24%,#000 62%,transparent 98%);mask:linear-gradient(transparent,#000 24%,#000 62%,transparent 98%)}
+.air{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(#000 86%,transparent);mask:linear-gradient(#000 86%,transparent)}
 .smoke{position:absolute;left:0;bottom:0;width:calc(400*var(--u));height:calc(100*var(--u));background:url(img/smoke.webp) 0 0/50% 100%;opacity:.34}
 .smoke+.smoke{bottom:calc(30*var(--u));width:calc(640*var(--u));height:calc(130*var(--u));opacity:.24}
 .ember{position:absolute;bottom:-8px;width:3px;height:3px;border-radius:50%;background:#ffc46b;box-shadow:0 0 6px 2px #ff7a1a99;opacity:0}
@@ -63,32 +63,69 @@ h2 span::after{content:attr(data-t);content:attr(data-t)/"";position:absolute;in
 .ios b{font-weight:800;font-size:19px;color:#f3ead0}
 .ios small{font-size:14px}
 
-/* gameplay and points */
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(2.6*var(--u)) calc(1.9*var(--u));margin:auto;padding:calc(6*var(--u)) calc(4*var(--u)) calc(4*var(--u))}
-.shot{position:relative;aspect-ratio:444/279;filter:drop-shadow(0 4px 4px #0008)}
-.shot img{position:absolute;left:5.4%;top:9%;width:89.2%;height:81.5%;object-fit:cover}
-.shot::after{content:"";position:absolute;inset:0;background:url(img/frame.webp) center/100% 100%}
+/* scenes below the hero: the game's own ground, hangar and sunset, joined by steel straps */
+section+section{position:relative;isolation:isolate}
+h3{margin:0;font-weight:800;font-size:calc(8.6*var(--u));line-height:1.02;letter-spacing:.02em}
+h3,.move b{color:#efe6cd;text-shadow:0 .03em 0 #a0702f,0 .06em 0 #4a3010,0 .1em .14em #000c}
+.lead{margin:calc(1.6*var(--u)) 0 0;font-size:calc(4.5*var(--u));line-height:1.25;text-shadow:0 1px 3px #000}
+.strap{position:absolute;z-index:2;left:0;right:0;top:0;height:calc(6*var(--u));translate:0 -50%;background:url(img/strap.webp) 50% 0/auto 100%;box-shadow:0 calc(1.4*var(--u)) calc(3*var(--u)) #000c,0 calc(-1*var(--u)) calc(3*var(--u)) #0009}
+.bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+
+.field{padding:calc(2*var(--u)) calc(4*var(--u)) calc(15*var(--u));background:linear-gradient(#1f1c15,#1f1c1500 calc(18*var(--u))),radial-gradient(120% 50% at 50% 55%,#0000,#0008),url(img/dirt.webp) 50% 0/320px;overflow:clip}
+.trail{position:absolute;z-index:-1;left:50%;top:-6%;height:112%;width:calc(44*var(--u));translate:-50%;rotate:5deg;background:url(img/tracks.webp) 50% 0/100% auto repeat-y;-webkit-mask:linear-gradient(transparent 6%,#000 14%);mask:linear-gradient(transparent 6%,#000 14%)}
+.trail::after{content:"";position:absolute;inset:0 15%;background:#1fb5ad2e;border:solid #e39a4c8c;border-width:0 calc(.7*var(--u))}
+.field::after{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:calc(26*var(--u));background:linear-gradient(#1f1c15 12%,#1f1c1500)}
+.moves{display:grid;gap:calc(9*var(--u))}
+.move{margin:0}
+.shot{position:relative;aspect-ratio:720/414;filter:drop-shadow(0 calc(2*var(--u)) calc(3*var(--u)) #000c)}
+.shot video{position:absolute;inset:calc(2.6*var(--u));width:calc(100% - 5.2*var(--u));height:calc(100% - 5.2*var(--u));object-fit:cover;background:#4b4a42}
+.shot::after{content:"";position:absolute;inset:0;border:calc(9.4*var(--u)) solid transparent;border-image:url(img/frame.webp) 66/calc(9.4*var(--u)) stretch;pointer-events:none}
+.move figcaption{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:calc(2.6*var(--u));background:radial-gradient(closest-side,#0d0e0bb0,#0d0e0b00)}
+.move b{font-weight:800;font-size:calc(8.6*var(--u));line-height:1;letter-spacing:.02em}
+.move span{margin-top:calc(1.4*var(--u));max-width:22em;font-size:calc(4.5*var(--u));line-height:1.25;text-shadow:0 1px 2px #000,0 0 10px #000;text-wrap:balance}
+.points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(1.9*var(--u));margin-top:calc(10*var(--u))}
 .point{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;height:max(80px,calc(21.6*var(--u)));padding-top:calc(2.9*var(--u));margin:0;position:relative;isolation:isolate;filter:drop-shadow(0 4px 4px #0008);text-align:center;font-size:max(13px,calc(3.5*var(--u)));line-height:1.08;color:#e6d3a2}
 .point::before,.ios::before{content:"";position:absolute;inset:0;z-index:-1;border:calc(2.6*var(--u)) solid transparent;border-image:url(img/plate.webp) 36 fill/calc(2.6*var(--u)) stretch}
+.point:nth-child(2)::before{scale:-1 1}.point:nth-child(3)::before{rotate:180deg}
 .point span{flex:1;display:grid;place-content:center;padding-bottom:calc(2.4*var(--u))}
 .point img{width:calc(7.4*var(--u));height:auto}
 
-footer{text-wrap:balance;padding:6px 16px 28px;text-align:center;font-size:15px;color:#b9b596}
+.hangar{padding:calc(14*var(--u)) calc(4*var(--u)) calc(16*var(--u));text-align:center;background:#14130f}
+.hangar::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0d0e0bd9,#0d0e0b59 34%,#0d0e0b40 70%,#0d0e0bb3)}
+.hangar .bg{object-position:62% 50%}
+.crew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(6*var(--u)) calc(3*var(--u));margin:calc(7*var(--u)) 0 0;padding:0;list-style:none}
+.mate{position:relative;filter:drop-shadow(0 calc(1.6*var(--u)) calc(2.4*var(--u)) #000c)}
+.face{position:relative;aspect-ratio:1;overflow:hidden;margin:calc(1.6*var(--u));background:radial-gradient(90% 80% at 72% 18%,#c9803a8c,#5b41299e 45%,#17150fd9)}
+.rig{position:absolute;inset:3% 0 -3%;transform-origin:50% 100%}
+.rig img{position:absolute;width:100%;height:auto;left:0;top:0}
+.rig .lid{opacity:0;width:var(--w);left:var(--l);top:var(--t)}
+.mate::after{content:"";position:absolute;inset:0;border:calc(7.4*var(--u)) solid transparent;border-image:url(img/frame.webp) 66/calc(7.4*var(--u)) stretch;pointer-events:none}
+.name{position:absolute;z-index:1;isolation:isolate;left:50%;bottom:calc(-3.4*var(--u));translate:-50%;min-width:70%;padding:calc(2*var(--u)) calc(3.6*var(--u)) calc(2.2*var(--u));font-weight:800;font-size:calc(4.3*var(--u));line-height:1;letter-spacing:.04em;color:#fbf0d2;text-shadow:0 1px 1px #1d1206,0 0 4px #1d1206;filter:drop-shadow(0 2px 3px #000b)}
+.name::before{content:"";position:absolute;inset:0;z-index:-1;border:calc(2.4*var(--u)) solid transparent;border-image:url(img/name.webp) 36 fill/calc(2.4*var(--u)) stretch}
+
+.dusk{flex:1;display:flex;flex-direction:column;align-items:center;padding:calc(15*var(--u)) calc(4*var(--u)) 0;text-align:center;background:#3a2114}
+.dusk::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#1a0f0ab3,#1a0f0a26 24%,#1a0f0a1a 50%,#140d08cc 76%,#100b07f2)}
+.dusk .bg{object-position:62% 50%}
+.dusk .play{position:relative;left:0;width:calc(66*var(--u));height:calc(17*var(--u));margin-top:calc(6*var(--u));background:url(img/btn.webp) center/100% 100%;filter:drop-shadow(0 5px 6px #0009)}
+footer{margin-top:auto;padding:calc(44*var(--u)) 0 26px;font-size:15px;color:#d9cbb0;text-wrap:balance}
 footer p{margin:0 auto 8px;max-width:60ch}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin-bottom:8px}
-footer a{display:inline-block;padding:11px 0;color:var(--cream)}
+footer a{display:inline-block;padding:11px 0;color:#f6e7c0}
+
+@media(max-width:350px){footer nav{gap:0 13px}footer nav a{font-size:14px}}
 
 /* tablets and computers: picture on the right, words on the left */
 @media(min-width:760px){
   :root{--u:min(.5vw,6px)}
-  main{background:linear-gradient(#303b2b,var(--deep))}
+  main{background:#1f1c15}
+  .field::after{height:170px}
   .hero{padding:0;min-height:min(75vw,860px);display:grid;align-content:center;justify-items:start;text-align:center;overflow:hidden}
   .art{height:100%;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
   .art img{height:100%;object-fit:cover;object-position:100% 30%}
   .art::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 46% at 26% 47%,#10130e73,transparent),linear-gradient(90deg,#10130e80,#10130e73 34%,#10130e38 47%,transparent 56%)}
   .ground{display:none}
   .smoke{width:240vw;height:60%;opacity:.42}.smoke+.smoke{bottom:25%;width:360vw;height:75%;opacity:.3}
-  .air{-webkit-mask:linear-gradient(90deg,#000 45%,#0005 60%);mask:linear-gradient(90deg,#000 45%,#0005 60%)}
+  .air{-webkit-mask:linear-gradient(90deg,#000 45%,#0005 60%),linear-gradient(#000 86%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#000 45%,#0005 60%) intersect,linear-gradient(#000 86%,transparent)}
   h1,.pitch{width:calc(84*var(--u));margin-left:max(4vw,calc((100% - 1240px)/2))}
   .pitch{padding-top:calc(5*var(--u))}
   h2{font-size:calc(12*var(--u))}
@@ -97,18 +134,35 @@ footer a{display:inline-block;padding:11px 0;color:var(--cream)}
   .play{left:11%;width:78%;height:calc(19.1*var(--u));background:url(img/btn.webp) center/100% 100%}
   .stores{margin-top:calc(8*var(--u))}
   .stores>*{flex-basis:190px}
-  .grid{width:min(1240px,92vw);gap:22px 28px;padding:36px 0 28px}
-  .point{height:auto;flex-direction:row;justify-content:center;gap:16px;padding:22px 30px;font-size:clamp(18px,2vw,26px);min-height:104px}
+  h3{font-size:clamp(38px,4.4vw,60px)}.lead{font-size:clamp(17px,1.7vw,23px);margin-top:10px}
+  .strap{height:34px}
+  .field{padding:44px max(4vw,calc((100% - 1240px)/2)) 92px;background-size:auto,auto,460px}
+  .trail{width:300px;top:230px;height:130vw;left:50%;rotate:79deg;translate:-50% -50%;-webkit-mask:none;mask:none;opacity:.85}
+  .trail::after{border-width:0 4px}
+  .moves{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+  .shot video{inset:10px;width:calc(100% - 20px);height:calc(100% - 20px)}.shot::after{border-width:38px;border-image-width:38px}
+  .move figcaption{margin-top:16px}.move b{font-size:clamp(28px,3.1vw,42px)}.move span{margin-top:8px;max-width:15em;font-size:clamp(16px,1.5vw,20px)}
+  .points{gap:28px;margin-top:44px}
+  .hangar{padding:84px max(4vw,calc((100% - 1240px)/2)) 96px}.hangar .bg,.dusk .bg{object-position:50% 55%}
+  .crew{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:40px}
+  .face{margin:7px}.mate::after{border-width:34px;border-image-width:34px}
+  .name{bottom:-17px;padding:12px 22px 13px;font-size:clamp(15px,1.5vw,20px)}.name::before{border-width:14px;border-image-width:14px}
+  .dusk{padding:86px 4vw 0}.dusk .play{width:380px;height:98px;margin-top:28px;font-size:36px}.dusk .play.long{font-size:30px}
+  footer{padding-top:200px}
+  .point{height:auto;flex-direction:row;justify-content:center;gap:16px;padding:13px 22px;font-size:clamp(18px,2.1vw,28px);min-height:84px}
   .point::before,.ios::before{border-width:24px;border-image-width:24px}.ios::before{border-width:14px;border-image-width:14px}
   .point span{flex:none;padding:0}
-  .point img{width:52px}
+  .point img{width:56px}
 }
 @media(min-width:1000px){.point br{display:none}}
 @media(prefers-reduced-motion:no-preference){
+  .rig{animation:breathe 4.6s ease-in-out infinite;animation-delay:var(--d)}.rig .lid{animation:blink 5.3s linear infinite;animation-delay:var(--d)}
   .play{transition:filter .15s}.play:hover{filter:brightness(1.07)}
   .smoke{animation:drift 70s linear infinite;will-change:transform}.smoke+.smoke{animation-duration:120s;animation-direction:reverse}
   .ember{animation:rise 9s linear infinite}
 }
+@keyframes breathe{50%{transform:translateY(-.9%) scale(1.008)}}
+@keyframes blink{0%,46%,49.2%,87%,90.2%,100%{opacity:0}46.6%,48.6%,87.6%,89.6%{opacity:1}}
 @keyframes drift{to{transform:translateX(-50%)}}
 @keyframes rise{0%{transform:none;opacity:0}8%{opacity:.95}55%{opacity:.7}100%{transform:translate(var(--x),var(--y));opacity:0}}
 </style>
@@ -123,45 +177,75 @@ footer a{display:inline-block;padding:11px 0;color:var(--cream)}
     <div class="pitch">
       <h2><span data-t="LOOP IT.">LOOP IT.</span> <span data-t="TAKE THE LAND.">TAKE THE LAND.</span></h2>
       <p class="sub">Drive your tank, circle the ground, make it yours.</p>
-      <div class="bar"><a class="play" id="play" href="https://play.google.com/store/apps/details?id=com.asis.armoredcrew"><span id="playText">PLAY FREE</span><svg viewBox="0 0 10 14" aria-hidden="true"><path d="M1 0 10 7 1 14Z"/></svg></a></div>
+      <div class="bar"><a class="play" id="play" href="https://play.google.com/store/apps/details?id=com.asis.armoredcrew"><span>PLAY FREE</span><svg viewBox="0 0 10 14" aria-hidden="true"><path d="M1 0 10 7 1 14Z"/></svg></a></div>
       <div class="stores">
         <a id="google" href="https://play.google.com/store/apps/details?id=com.asis.armoredcrew"><img src="img/google-play.png" width="564" height="168" alt="Get it on Google Play"></a>
         <a class="ios" id="ios"><b>iPhone &amp; iPad</b><small id="iosText">Coming soon</small></a>
       </div>
     </div>
   </section>
-  <section class="grid" aria-label="The game">
-    <div class="shot"><img src="img/s-loop.webp" width="960" height="553" alt="A tank leaves a track loop around open ground beside its base"></div>
-    <div class="shot"><img src="img/s-land.webp" width="960" height="553" alt="The loop closes and the land inside lights up as captured"></div>
-    <div class="shot"><img src="img/s-duel.webp" width="960" height="553" alt="Two tanks face each other at close range"></div>
-    <p class="point"><img src="img/i-ads.webp" width="112" height="112" alt=""><span>No forced ads</span></p>
-    <p class="point"><img src="img/i-net.webp" width="112" height="112" alt=""><span>Play offline <br>or online</span></p>
-    <p class="point"><img src="img/i-crew.webp" width="112" height="112" alt=""><span>Train your <br>own crew</span></p>
+  <section class="field" aria-label="How it plays">
+    <div class="trail"></div>
+    <div class="moves">
+      <figure class="move">
+        <div class="shot"><video src="media/loop.mp4" poster="img/p-loop.webp" width="720" height="414" muted loop playsinline preload="none" aria-label="Gameplay: a tank draws a loop of tracks out from its base"></video></div>
+        <figcaption><b>DRIVE A LOOP</b><span>Leave your base and draw a line of tracks around open ground.</span></figcaption>
+      </figure>
+      <figure class="move">
+        <div class="shot"><video src="media/take.mp4" poster="img/p-take.webp" width="720" height="414" muted loop playsinline preload="none" aria-label="Gameplay: the loop closes and the land inside lights up as captured"></video></div>
+        <figcaption><b>CLOSE IT</b><span>Get home and everything inside the loop is yours.</span></figcaption>
+      </figure>
+      <figure class="move">
+        <div class="shot"><video src="media/cut.mp4" poster="img/p-cut.webp" width="720" height="414" muted loop playsinline preload="none" aria-label="Gameplay: a rival tank is knocked out at close range"></video></div>
+        <figcaption><b>CUT THEIRS</b><span>Cross a rival&rsquo;s tracks before they close their own loop.</span></figcaption>
+      </figure>
+    </div>
+    <div class="points">
+      <p class="point"><img src="img/i-ads.webp" width="112" height="112" alt=""><span>No forced ads</span></p>
+      <p class="point"><img src="img/i-net.webp" width="112" height="112" alt=""><span>Play offline <br>or online</span></p>
+      <p class="point"><img src="img/i-crew.webp" width="112" height="112" alt=""><span>Train your <br>own crew</span></p>
+    </div>
+  </section>
+  <section class="hangar">
+    <img class="bg" src="img/hangar.webp" loading="lazy" alt=""><div class="strap"></div>
+    <h3>MEET YOUR CREW</h3>
+    <p class="lead">Four people, one tank.</p>
+    <ul class="crew">
+      <li class="mate"><div class="face"><div class="rig" style="--d:-1s"><img src="img/c-commander.webp" width="420" height="420" loading="lazy" alt=""><img class="lid" style="--l:35.55%;--t:37.50%;--w:32.03%" src="img/c-commander-lid.webp" loading="lazy" alt=""></div></div><div class="name">COMMANDER</div></li>
+      <li class="mate"><div class="face"><div class="rig" style="--d:-3.4s"><img src="img/c-gunner.webp" width="420" height="420" loading="lazy" alt=""><img class="lid" style="--l:32.81%;--t:38.28%;--w:35.16%" src="img/c-gunner-lid.webp" loading="lazy" alt=""></div></div><div class="name">GUNNER</div></li>
+      <li class="mate"><div class="face"><div class="rig" style="--d:-2.2s"><img src="img/c-loader.webp" width="420" height="420" loading="lazy" alt=""><img class="lid" style="--l:34.38%;--t:33.98%;--w:30.86%" src="img/c-loader-lid.webp" loading="lazy" alt=""></div></div><div class="name">LOADER</div></li>
+      <li class="mate"><div class="face"><div class="rig" style="--d:-4.5s"><img src="img/c-driver.webp" width="420" height="420" loading="lazy" alt=""><img class="lid" style="--l:34.77%;--t:37.50%;--w:32.81%" src="img/c-driver-lid.webp" loading="lazy" alt=""></div></div><div class="name">DRIVER</div></li>
+    </ul>
+  </section>
+  <section class="dusk">
+    <img class="bg" src="img/dusk.webp" loading="lazy" alt=""><div class="strap"></div>
+    <h3>YOUR TANK IS READY</h3>
+    <a class="play" href="https://play.google.com/store/apps/details?id=com.asis.armoredcrew"><span>PLAY FREE</span><svg viewBox="0 0 10 14" aria-hidden="true"><path d="M1 0 10 7 1 14Z"/></svg></a>
+    <footer>
+      <nav aria-label="Links">
+        <a href="https://www.instagram.com/armoredcrew/">Instagram</a>
+        <a href="https://www.youtube.com/@armoredcrew">YouTube</a>
+        <a href="https://matanyaasis288.github.io/old-wombat-digs-privacy-policy/armored-crew/support">Support</a>
+        <a href="https://matanyaasis288.github.io/old-wombat-digs-privacy-policy/armored-crew/privacy-policy">Privacy policy</a>
+      </nav>
+      <p>For players 13 and over. The top picture is an illustration; the three framed clips are from the game.</p>
+      <p>Google Play and the Google Play logo are trademarks of Google LLC.</p>
+    </footer>
   </section>
 </main>
-<footer>
-  <nav aria-label="Links">
-    <a href="https://www.instagram.com/armoredcrew/">Instagram</a>
-    <a href="https://www.youtube.com/@armoredcrew">YouTube</a>
-    <a href="https://matanyaasis288.github.io/old-wombat-digs-privacy-policy/armored-crew/support">Support</a>
-    <a href="https://matanyaasis288.github.io/old-wombat-digs-privacy-policy/armored-crew/privacy-policy">Privacy policy</a>
-  </nav>
-  <p>For players 13 and over. The top picture is an illustration; the three framed pictures are from the game.</p>
-  <p>Google Play and the Google Play logo are trademarks of Google LLC.</p>
-</footer>
 <script>
 {
   // RELEASE DAY ON iPHONE: paste the App Store link between the quotes. The plate becomes a link and
   // the gold button sends iPhones and iPads there. Then swap the plate for Apple's official badge.
   const APP_STORE_URL = "";
 
-  const play = document.getElementById("play"), ios = document.getElementById("ios");
+  const plays = document.querySelectorAll(".play"), ios = document.getElementById("ios");
 
   // Which of our two channels the visitor came from: ?from=instagram or ?from=youtube. Only these fixed tags ever reach the
   // Play link; any other address keeps the plain link, and nothing is stored (Legal, 2026-12-29).
   const TAGS = new Map([["instagram", "&referrer=utm_source%3Dinstagram"], ["youtube", "&referrer=utm_source%3Dyoutube"]]);
   const tag = TAGS.get(new URLSearchParams(location.search).get("from"));
-  if (tag) for (const a of [play, document.getElementById("google")]) a.href += tag;
+  if (tag) for (const a of [...plays, document.getElementById("google")]) a.href += tag;
 
   if (APP_STORE_URL) { ios.href = APP_STORE_URL; document.getElementById("iosText").textContent = "Download on the App Store"; }
 
@@ -173,10 +257,18 @@ footer a{display:inline-block;padding:11px 0;color:var(--cream)}
     air.append(e);
   }
 
+  // the clips play only while they are on screen; with reduced motion or data saver they stay still pictures
+  if (!matchMedia("(prefers-reduced-motion:reduce)").matches && !(navigator.connection && navigator.connection.saveData)) {
+    const watch = new IntersectionObserver(all => all.forEach(({ target: v, isIntersecting: on }) => on ? v.play().catch(() => {}) : v.pause()), { threshold: .3 });
+    document.querySelectorAll("video").forEach(v => watch.observe(v));
+  }
+
   const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   if (isApple) {
-    if (APP_STORE_URL) play.href = APP_STORE_URL;
-    else { play.href = "https://www.instagram.com/armoredcrew/"; play.classList.add("long"); document.getElementById("playText").textContent = "FOLLOW FOR iOS"; }
+    for (const play of plays) {
+      if (APP_STORE_URL) play.href = APP_STORE_URL;
+      else { play.href = "https://www.instagram.com/armoredcrew/"; play.classList.add("long"); play.firstElementChild.textContent = "FOLLOW FOR iOS"; }
+    }
   }
 }
 </script>
