@@ -87,6 +87,7 @@ h3,.move b{color:#efe6cd;text-shadow:0 .03em 0 #a0702f,0 .06em 0 #4a3010,0 .1em 
 .point{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;height:max(80px,calc(21.6*var(--u)));padding-top:calc(2.9*var(--u));margin:0;position:relative;isolation:isolate;filter:drop-shadow(0 4px 4px #0008);text-align:center;font-size:max(13px,calc(3.5*var(--u)));line-height:1.08;color:#e6d3a2}
 .point::before,.ios::before{content:"";position:absolute;inset:0;z-index:-1;border:calc(2.6*var(--u)) solid transparent;border-image:url(img/plate.webp) 36 fill/calc(2.6*var(--u)) stretch}
 .point:nth-child(2)::before{scale:-1 1}.point:nth-child(3)::before{rotate:180deg}
+.point::before,.ios::before,.name::before{background:linear-gradient(var(--under,#3f4834),var(--under,#3f4834)) 50%/calc(100% - 12px) calc(100% - 12px) no-repeat border-box}.name{--under:#a0651f}
 .point span{flex:1;display:grid;place-content:center;padding-bottom:calc(2.4*var(--u))}
 .point img{width:calc(7.4*var(--u));height:auto}
 
@@ -103,11 +104,26 @@ h3,.move b{color:#efe6cd;text-shadow:0 .03em 0 #a0702f,0 .06em 0 #4a3010,0 .1em 
 .name{position:absolute;z-index:1;isolation:isolate;left:50%;bottom:calc(-3.4*var(--u));translate:-50%;min-width:70%;padding:calc(2*var(--u)) calc(3.6*var(--u)) calc(2.2*var(--u));font-weight:800;font-size:calc(4.3*var(--u));line-height:1;letter-spacing:.04em;color:#fbf0d2;text-shadow:0 1px 1px #1d1206,0 0 4px #1d1206;filter:drop-shadow(0 2px 3px #000b)}
 .name::before{content:"";position:absolute;inset:0;z-index:-1;border:calc(2.4*var(--u)) solid transparent;border-image:url(img/name.webp) 36 fill/calc(2.4*var(--u)) stretch}
 
+/* the shop and the menus, filmed on a phone: a row to swipe on phones, four across on computers */
+.garage{padding:calc(14*var(--u)) 0 calc(14*var(--u));text-align:center;background:radial-gradient(90% 60% at 50% 60%,#0000,#0009),url(img/dirt.webp) 50% 0/320px}
+.under{position:absolute;inset:0;z-index:-1;overflow:clip}
+.garage .lead{padding:0 calc(4*var(--u));text-wrap:balance}
+.garage .trail{top:-12%;height:124%;rotate:-7deg;filter:sepia(1) saturate(2.6) hue-rotate(-14deg) brightness(.82)}
+.garage .trail::after{background:#ff8a1c3d;border-color:#ffb040b0}
+.reel{display:flex;gap:calc(4*var(--u));margin-top:calc(7*var(--u));padding:0 calc(15*var(--u)) calc(3*var(--u));overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.reel .move{flex:0 0 calc(70*var(--u));scroll-snap-align:center}
+.tall{--in:calc(4.6*var(--u));aspect-ratio:auto;padding:var(--in);isolation:isolate}
+.tall::before{content:"";position:absolute;z-index:-1;inset:calc(var(--in)*.45);background:#12130f}
+.tall video{position:static;display:block;width:100%;height:auto}
+.start{display:contents}
+.start .shot{width:calc(70*var(--u));margin-top:calc(8*var(--u))}
+
 .dusk{flex:1;display:flex;flex-direction:column;align-items:center;padding:calc(15*var(--u)) calc(4*var(--u)) 0;text-align:center;background:#3a2114}
 .dusk::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#1a0f0ab3,#1a0f0a26 24%,#1a0f0a1a 50%,#140d08cc 76%,#100b07f2)}
 .dusk .bg{object-position:62% 50%}
 .dusk .play{position:relative;left:0;width:calc(66*var(--u));height:calc(17*var(--u));margin-top:calc(6*var(--u));background:url(img/btn.webp) center/100% 100%;filter:drop-shadow(0 5px 6px #0009)}
-footer{margin-top:auto;padding:calc(44*var(--u)) 0 26px;font-size:15px;color:#d9cbb0;text-wrap:balance}
+footer{margin-top:auto;padding:calc(16*var(--u)) 0 26px;font-size:15px;color:#d9cbb0;text-wrap:balance}
 footer p{margin:0 auto 8px;max-width:60ch}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin-bottom:8px}
 footer a{display:inline-block;padding:11px 0;color:#f6e7c0}
@@ -140,7 +156,7 @@ footer a{display:inline-block;padding:11px 0;color:#f6e7c0}
   .trail{width:300px;top:230px;height:130vw;left:50%;rotate:79deg;translate:-50% -50%;-webkit-mask:none;mask:none;opacity:.85}
   .trail::after{border-width:0 4px}
   .moves{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-  .shot video{inset:10px;width:calc(100% - 20px);height:calc(100% - 20px)}.shot::after{border-width:38px;border-image-width:38px}
+  .shot video{inset:10px;width:calc(100% - 20px);height:calc(100% - 20px)}.shot::after{border-width:38px;border-image-width:38px}.tall{--in:18px}.tall video{width:100%;height:auto}
   .move figcaption{margin-top:16px}.move b{font-size:clamp(28px,3.1vw,42px)}.move span{margin-top:8px;max-width:15em;font-size:clamp(16px,1.5vw,20px)}
   .points{gap:28px;margin-top:44px}
   .hangar{padding:84px max(4vw,calc((100% - 1240px)/2)) 96px}.hangar .bg,.dusk .bg{object-position:50% 55%}
@@ -148,7 +164,12 @@ footer a{display:inline-block;padding:11px 0;color:#f6e7c0}
   .face{margin:7px}.mate::after{border-width:34px;border-image-width:34px}
   .name{bottom:-17px;padding:12px 22px 13px;font-size:clamp(15px,1.5vw,20px)}.name::before{border-width:14px;border-image-width:14px}
   .dusk{padding:86px 4vw 0}.dusk .play{width:380px;height:98px;margin-top:28px;font-size:36px}.dusk .play.long{font-size:30px}
-  footer{padding-top:200px}
+  .garage{padding:84px max(4vw,calc((100% - 1240px)/2)) 92px}.garage .lead{padding:0}
+  .garage .trail{width:300px;top:52%;height:130vw;rotate:-76deg}
+  .reel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:40px;padding:0;overflow:visible}
+  .start{display:grid;grid-template:"h s" auto "p s" 1fr/1fr auto;column-gap:clamp(40px,8vw,130px);align-items:start;width:max-content;max-width:100%}
+  .start h3{align-self:end;margin-top:150px}.start .play{justify-self:center}.start .shot{grid-area:s;width:300px;margin:0}
+  footer{padding-top:64px}
   .point{height:auto;flex-direction:row;justify-content:center;gap:16px;padding:13px 22px;font-size:clamp(18px,2.1vw,28px);min-height:84px}
   .point::before,.ios::before{border-width:24px;border-image-width:24px}.ios::before{border-width:14px;border-image-width:14px}
   .point span{flex:none;padding:0}
@@ -217,10 +238,36 @@ footer a{display:inline-block;padding:11px 0;color:#f6e7c0}
       <li class="mate"><div class="face"><div class="rig" style="--d:-4.5s"><img src="img/c-driver.webp" width="420" height="420" loading="lazy" alt=""><img class="lid" style="--l:34.77%;--t:37.50%;--w:32.81%" src="img/c-driver-lid.webp" loading="lazy" alt=""></div></div><div class="name">DRIVER</div></li>
     </ul>
   </section>
+  <section class="garage">
+    <div class="under"><div class="trail"></div></div><div class="strap"></div>
+    <h3>MAKE IT YOURS</h3>
+    <p class="lead">Win coins in battle, spend them in the shop.</p>
+    <div class="reel" tabindex="0" role="group" aria-label="The shop and the crew screen">
+      <figure class="move">
+        <div class="shot tall"><video src="media/tanks.mp4" poster="img/p-tanks.webp" width="540" height="938" muted loop playsinline preload="none" aria-label="Game screen: the shop, turning from one tank to the next"></video></div>
+        <figcaption><b>PICK A TANK</b><span>Viper, Titan, Nomad, Knight and more.</span></figcaption>
+      </figure>
+      <figure class="move">
+        <div class="shot tall"><video src="media/paints.mp4" poster="img/p-paints.webp" width="540" height="938" muted loop playsinline preload="none" aria-label="Game screen: trying paints on a tank"></video></div>
+        <figcaption><b>PAINT IT</b><span>Desert, snow, forest or a glowing Aurora.</span></figcaption>
+      </figure>
+      <figure class="move">
+        <div class="shot tall"><video src="media/flags.mp4" poster="img/p-flags.webp" width="540" height="938" muted loop playsinline preload="none" aria-label="Game screen: choosing an emblem flag"></video></div>
+        <figcaption><b>FLY A FLAG</b><span>Skull, dragon, anchor. It flies on your tank.</span></figcaption>
+      </figure>
+      <figure class="move">
+        <div class="shot tall"><video src="media/train.mp4" poster="img/p-train.webp" width="540" height="938" muted loop playsinline preload="none" aria-label="Game screen: training the commander, the gunner and the driver"></video></div>
+        <figcaption><b>LEVEL UP</b><span>Train each of your four crew, one level at a time.</span></figcaption>
+      </figure>
+    </div>
+  </section>
   <section class="dusk">
     <img class="bg" src="img/dusk.webp" loading="lazy" alt=""><div class="strap"></div>
-    <h3>YOUR TANK IS READY</h3>
-    <a class="play" href="https://play.google.com/store/apps/details?id=com.asis.armoredcrew"><span>PLAY FREE</span><svg viewBox="0 0 10 14" aria-hidden="true"><path d="M1 0 10 7 1 14Z"/></svg></a>
+    <div class="start">
+      <h3>YOUR TANK IS READY</h3>
+      <a class="play" href="https://play.google.com/store/apps/details?id=com.asis.armoredcrew"><span>PLAY FREE</span><svg viewBox="0 0 10 14" aria-hidden="true"><path d="M1 0 10 7 1 14Z"/></svg></a>
+      <div class="shot tall"><video src="media/menu.mp4" poster="img/p-menu.webp" width="540" height="1106" muted loop playsinline preload="none" aria-label="Game screen: the main menu, choosing a map"></video></div>
+    </div>
     <footer>
       <nav aria-label="Links">
         <a href="https://www.instagram.com/armoredcrew/">Instagram</a>
@@ -228,7 +275,7 @@ footer a{display:inline-block;padding:11px 0;color:#f6e7c0}
         <a href="https://matanyaasis288.github.io/old-wombat-digs-privacy-policy/armored-crew/support">Support</a>
         <a href="https://matanyaasis288.github.io/old-wombat-digs-privacy-policy/armored-crew/privacy-policy">Privacy policy</a>
       </nav>
-      <p>For players 13 and over. The top picture is an illustration; the three framed clips are from the game.</p>
+      <p>For players 13 and over. The top picture is an illustration; all framed clips are from the game.</p>
       <p>Google Play and the Google Play logo are trademarks of Google LLC.</p>
     </footer>
   </section>
