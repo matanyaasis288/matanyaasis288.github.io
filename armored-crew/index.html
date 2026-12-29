@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Armored Crew: Tank Battle</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Drive your tank, circle the ground, make it yours. Free on Google Play. No forced ads. Play offline or online.">
+<meta name="theme-color" content="#414c55">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Armored Crew: Tank Battle">
+<meta property="og:description" content="Loop it. Take the land. Free on Google Play.">
+<meta property="og:image" content="https://matanyaasis288.github.io/armored-crew/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="barlow-semi-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Barlow Semi Condensed, SIL Open Font License 1.1, served from here so the page contacts no other host. */
+@font-face{font-family:BarlowC;font-weight:600;src:url(barlow-semi-condensed-600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:BarlowC;font-weight:800;src:url(barlow-semi-condensed-800.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--green:#2d3729;--deep:#22291f;--cream:#e6d3a2;--u:1vw}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--deep);color:var(--cream);font:600 16px/1.35 BarlowC,"Arial Narrow",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+img{display:block}
+a{color:inherit}
+a:focus-visible{outline:3px solid #ffe08a;outline-offset:4px}
+main{background:linear-gradient(#414c55 0,var(--green) calc(100*var(--u)),#303b2b 60%,var(--deep))}
+
+/* hero */
+.hero{position:relative;padding-top:calc(5*var(--u));text-align:center}
+.art{position:absolute;inset:0 0 auto;height:calc(108*var(--u));overflow:hidden;-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}
+.art img{width:100%;height:auto}
+h1{position:relative;margin:0 auto;width:calc(74*var(--u))}
+h1 img{width:100%;height:auto;filter:drop-shadow(0 4px 8px #0009)}
+.pitch{position:relative;padding-top:calc(60*var(--u))}
+h2{margin:0;font-weight:800;font-size:calc(12.9*var(--u));line-height:1;letter-spacing:.028em}
+h2 span{position:relative;display:block;width:max-content;margin:auto;color:#a0702f;-webkit-text-stroke:.062em #a0702f;paint-order:stroke;stroke-linejoin:round;
+  filter:drop-shadow(0 .016em 0 #4a3010) drop-shadow(0 .018em 0 #1d1509) drop-shadow(0 .05em .05em #000b)}
+h2 span::after{content:attr(data-t);content:attr(data-t)/"";position:absolute;inset:0;-webkit-text-stroke:0;
+  background:url(img/grain.webp) 0 0/128px,linear-gradient(#f8f2e0 14%,#ded5bb 50%,#b9ae90 90%);background-blend-mode:multiply;-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:calc(2.4*var(--u)) 0 0;font-size:calc(4.75*var(--u));line-height:1.2;text-shadow:0 2px 3px #000a}
+
+/* gold button on its steel strap */
+.bar{position:relative;height:14.02vw;margin-top:calc(4.2*var(--u));background:url(img/bar.webp) center/100% 100% no-repeat;filter:drop-shadow(0 5px 5px #0008)}
+.play{position:absolute;left:25.9%;width:48.2%;top:0;height:100%;display:flex;align-items:center;justify-content:center;gap:.32em;color:#4b2b10;font-weight:800;font-size:calc(6.3*var(--u));letter-spacing:.01em;line-height:1;text-decoration:none;white-space:nowrap;text-shadow:0 1px 0 #ffe9a0}
+.play.long{font-size:calc(5*var(--u))}
+.play svg{width:.5em;height:.72em;fill:#5a3413;filter:drop-shadow(0 1px 0 #ffe9a0)}
+.long svg{display:none}
+.play:active{filter:brightness(.88)}
+
+/* stores */
+.stores{display:flex;justify-content:center;gap:14px;margin:calc(5*var(--u)) 16px 0}
+.stores>*{flex:0 1 171px}
+.stores img{width:100%;height:auto}
+.ios{display:flex;flex-direction:column;justify-content:center;align-items:center;aspect-ratio:564/168;position:relative;isolation:isolate;filter:drop-shadow(0 3px 3px #0007);line-height:1.08;text-decoration:none;white-space:nowrap}
+.ios b{font-weight:800;font-size:19px;color:#f3ead0}
+.ios small{font-size:14px}
+
+/* gameplay and points */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(2.6*var(--u)) calc(1.9*var(--u));margin:auto;padding:calc(6*var(--u)) calc(4*var(--u)) calc(4*var(--u))}
+.shot{position:relative;aspect-ratio:444/279;filter:drop-shadow(0 4px 4px #0008)}
+.shot img{position:absolute;left:5.4%;top:9%;width:89.2%;height:81.5%;object-fit:cover}
+.shot::after{content:"";position:absolute;inset:0;background:url(img/frame.webp) center/100% 100%}
+.point{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;height:max(80px,calc(21.6*var(--u)));padding-top:calc(2.9*var(--u));margin:0;position:relative;isolation:isolate;filter:drop-shadow(0 4px 4px #0008);text-align:center;font-size:max(13px,calc(3.5*var(--u)));line-height:1.08;color:#e6d3a2}
+.point::before,.ios::before{content:"";position:absolute;inset:0;z-index:-1;border:calc(2.6*var(--u)) solid transparent;border-image:url(img/plate.webp) 36 fill/calc(2.6*var(--u)) stretch}
+.point span{flex:1;display:grid;place-content:center;padding-bottom:calc(2.4*var(--u))}
+.point img{width:calc(7.4*var(--u));height:auto}
+
+footer{text-wrap:balance;padding:6px 16px 28px;text-align:center;font-size:15px;color:#b9b596}
+footer p{margin:0 auto 8px;max-width:60ch}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin-bottom:8px}
+footer a{display:inline-block;padding:11px 0;color:var(--cream)}
+
+/* tablets and computers: picture on the right, words on the left */
+@media(min-width:760px){
+  :root{--u:min(.5vw,6px)}
+  main{background:linear-gradient(#303b2b,var(--deep))}
+  .hero{padding:0;min-height:min(75vw,860px);display:grid;align-content:center;justify-items:start;text-align:center;overflow:hidden}
+  .art{height:100%;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
+  .art img{height:100%;object-fit:cover;object-position:100% 30%}
+  .art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#20281ef7 28%,#20281ed9 40%,transparent 54%)}
+  h1,.pitch{width:calc(84*var(--u));margin-left:max(4vw,calc((100% - 1240px)/2))}
+  .pitch{padding-top:calc(5*var(--u))}
+  h2{font-size:calc(12*var(--u))}
+  .sub{font-size:calc(4.2*var(--u))}
+  .bar{height:calc(19.1*var(--u));background:none}
+  .play{left:11%;width:78%;height:calc(19.1*var(--u));background:url(img/btn.webp) center/100% 100%}
+  .stores{margin-top:calc(8*var(--u))}
+  .stores>*{flex-basis:190px}
+  .grid{width:min(1240px,92vw);gap:22px 28px;padding:36px 0 28px}
+  .point{height:auto;flex-direction:row;justify-content:center;gap:16px;padding:22px 30px;font-size:clamp(18px,2vw,26px);min-height:104px}
+  .point::before,.ios::before{border-width:24px;border-image-width:24px}.ios::before{border-width:14px;border-image-width:14px}
+  .point span{flex:none;padding:0}
+  .point img{width:52px}
+}
+@media(min-width:1000px){.point br{display:none}}
+@media(prefers-reduced-motion:no-preference){.play{transition:filter .15s}.play:hover{filter:brightness(1.07)}}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="art"><picture><source media="(min-width:760px)" srcset="img/hero-wide.webp"><img src="img/hero.webp" width="1264" height="1728" alt="The four crew members in front of their tank at sunset"></picture></div>
+    <h1><img src="img/logo.webp" width="1100" height="393" alt="Armored Crew: Tank Battle"></h1>
+    <div class="pitch">
+      <h2><span data-t="LOOP IT.">LOOP IT.</span> <span data-t="TAKE THE LAND.">TAKE THE LAND.</span></h2>
+      <p class="sub">Drive your tank, circle the ground, make it yours.</p>
+      <div class="bar"><a class="play" id="play" href="https://play.google.com/store/apps/details?id=com.asis.armoredcrew"><span id="playText">PLAY FREE</span><svg viewBox="0 0 10 14" aria-hidden="true"><path d="M1 0 10 7 1 14Z"/></svg></a></div>
+      <div class="stores">
+        <a id="google" href="https://play.google.com/store/apps/details?id=com.asis.armoredcrew"><img src="img/google-play.png" width="564" height="168" alt="Get it on Google Play"></a>
+        <a class="ios" id="ios"><b>iPhone &amp; iPad</b><small id="iosText">Coming soon</small></a>
+      </div>
+    </div>
+  </section>
+  <section class="grid" aria-label="The game">
+    <div class="shot"><img src="img/s-loop.webp" width="960" height="553" alt="A tank leaves a track loop around open ground beside its base"></div>
+    <div class="shot"><img src="img/s-land.webp" width="960" height="553" alt="The loop closes and the land inside lights up as captured"></div>
+    <div class="shot"><img src="img/s-duel.webp" width="960" height="553" alt="Two tanks face each other at close range"></div>
+    <p class="point"><img src="img/i-ads.webp" width="112" height="112" alt=""><span>No forced ads</span></p>
+    <p class="point"><img src="img/i-net.webp" width="112" height="112" alt=""><span>Play offline <br>or online</span></p>
+    <p class="point"><img src="img/i-crew.webp" width="112" height="112" alt=""><span>Train your <br>own crew</span></p>
+  </section>
+</main>
+<footer>
+  <nav aria-label="Links">
+    <a href="https://www.instagram.com/armoredcrew/">Instagram</a>
+    <a href="https://www.youtube.com/@armoredcrew">YouTube</a>
+    <a href="https://matanyaasis288.github.io/old-wombat-digs-privacy-policy/armored-crew/support">Support</a>
+    <a href="https://matanyaasis288.github.io/old-wombat-digs-privacy-policy/armored-crew/privacy-policy">Privacy policy</a>
+  </nav>
+  <p>For players 13 and over. The top picture is an illustration; the three framed pictures are from the game.</p>
+  <p>Google Play and the Google Play logo are trademarks of Google LLC.</p>
+</footer>
+<script>
+{
+  // RELEASE DAY ON iPHONE: paste the App Store link between the quotes. The plate becomes a link and
+  // the gold button sends iPhones and iPads there. Then swap the plate for Apple's official badge.
+  const APP_STORE_URL = "";
+
+  const play = document.getElementById("play"), ios = document.getElementById("ios");
+  if (APP_STORE_URL) { ios.href = APP_STORE_URL; document.getElementById("iosText").textContent = "Download on the App Store"; }
+
+  const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (isApple) {
+    if (APP_STORE_URL) play.href = APP_STORE_URL;
+    else { play.href = "https://www.instagram.com/armoredcrew/"; play.classList.add("long"); document.getElementById("playText").textContent = "FOLLOW FOR iOS"; }
+  }
+}
+</script>
+</body>
+</html>
